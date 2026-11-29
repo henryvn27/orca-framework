@@ -8,6 +8,8 @@
 
 ## First Mission
 
+[Watch Orca refuse to complete a mission until the Git check passes](demo.md).
+
 ```sh
 orca mission create "Prepare this change for review" \
   --criterion "The repository has no whitespace errors" \

@@ -8,28 +8,53 @@ It turns a request into a durable Mission: one outcome, explicit acceptance crit
 request -> Mission -> work -> evidence -> completion gate -> durable history
 ```
 
-## See The Product
+## See Orca refuse an early finish
 
-Launch Mission Control inside any project:
+[Install Orca 1.0](#install-orca-10) · [Try the demo](#try-it-in-a-scratch-repository) · [Read the docs](https://henryvn27.github.io/orca-framework/)
 
-```sh
-orca dashboard
-```
+![Orca's real dashboard: a staged Git check fails and Complete stays disabled. After the same check passes, the mission can be completed. Reloading still shows Completed.](docs/assets/mission-control-demo.gif)
 
-The same state is available from the CLI and as stable JSON:
-
-```sh
-orca mission create "Prepare this change for review" \
-  --criterion "The repository has no whitespace errors" \
-  --criterion "The behavior is documented" \
-  --by "Release owner"
-
-orca mission check AC-1 --by "CI" -- git diff --check
-orca mission satisfy AC-2 --evidence "README documents the behavior" --by "Reviewer"
-orca mission complete --by "Release owner"
-```
+A Git check catches trailing whitespace. Orca keeps **Complete mission** disabled until the same check passes, then records who ran it and what happened.
 
 `orca mission complete` fails until every criterion has evidence and every blocker is resolved.
+
+## Try it in a scratch repository
+
+After [installing Orca 1.0](#install-orca-10), paste this into a POSIX shell with Git. It creates a temporary repository, not a mission in your current project.
+
+```sh
+(
+  set -eu
+  unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE ORCA_ROOT
+  demo=$(mktemp -d "${TMPDIR:-/tmp}/orca-first-run.XXXXXX")
+  cd "$demo"
+  git init -q
+
+  printf 'Sample change  \n' > demo.txt
+  git add demo.txt
+  orca mission create "Prove a change is ready" \
+    --criterion "The staged patch has no whitespace errors" --by Demo
+
+  # Git finds trailing whitespace. Orca refuses to complete the mission.
+  if orca mission check AC-1 --by Demo -- git diff --cached --check; then
+    echo "Expected the first check to fail." >&2
+    exit 1
+  fi
+  if orca mission complete --by Demo; then
+    echo "Expected Orca to refuse completion." >&2
+    exit 1
+  fi
+
+  printf 'Sample change\n' > demo.txt
+  git add demo.txt
+  orca mission check AC-1 --by Demo -- git diff --cached --check
+  orca mission complete --by Demo
+  orca mission status
+  printf 'Inspect it with: orca dashboard --project "%s"\n' "$demo"
+)
+```
+
+The first two failures are expected. The second check records exit code 0, and the finished mission stays inspectable in the scratch repository. To watch the same flow in the browser, see the [demo walkthrough](docs/demo.md).
 
 ## Why Orca Is Not A Skill Bundle
 

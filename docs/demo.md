@@ -1,6 +1,10 @@
 # Mission Control Demo
 
-The shortest honest Orca demo is a Mission whose gate visibly rejects incomplete work.
+The recording shows a real local Orca dashboard and a disposable Git repository. A staged whitespace error fails `git diff --cached --check` and keeps **Complete mission** disabled. After the same command passes, Orca lets the reviewer complete the mission. Reloading the page preserves that result.
+
+![Orca's dashboard shows a failed Git check, then a passing check and a persisted Completed mission.](assets/mission-control-demo.gif)
+
+[Try the same scratch-repository exercise on the command line](https://github.com/henryvn27/orca-framework#try-it-in-a-scratch-repository).
 
 ## Run It In Mission Control
 

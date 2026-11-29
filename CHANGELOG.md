@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Show the mission completion gate in a real dashboard recording and a disposable first-run example.
+
 ## 1.0.0 - 2026-07-18
 
 Orca becomes a complete local Mission Control product rather than a workflow catalog.

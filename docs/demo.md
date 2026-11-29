@@ -1,10 +1,24 @@
 # Mission Control Demo
 
-The recording shows a real local Orca dashboard and a disposable Git repository. A staged whitespace error fails `git diff --cached --check` and keeps **Complete mission** disabled. After the same command passes, Orca lets the reviewer complete the mission. Reloading the page preserves that result.
+Orca won't mark the mission complete while its Git check is failing. Here's what happened in a scratch repository (output trimmed):
 
-![Orca's dashboard shows a failed Git check, then a passing check and a persisted Completed mission.](assets/mission-control-demo.gif)
+```text
+$ orca mission check AC-1 --by Demo -- git diff --cached --check
+demo.txt:1: trailing whitespace.
+orca mission: AC-1 check failed with exit 2
 
-[Try the same scratch-repository exercise on the command line](https://github.com/henryvn27/orca-framework#try-it-in-a-scratch-repository).
+$ orca mission complete --by Demo
+orca mission: cannot complete; evidence is still required for AC-1
+
+# Fix and stage demo.txt, then rerun the same check.
+$ orca mission check AC-1 --by Demo -- git diff --cached --check
+AC-1 satisfied by command
+
+$ orca mission complete --by Demo
+Mission completed
+```
+
+[Run the same scratch-repository exercise yourself](https://github.com/henryvn27/orca-framework#try-it-in-a-scratch-repository).
 
 ## Run It In Mission Control
 

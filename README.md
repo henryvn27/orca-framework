@@ -12,9 +12,23 @@ request -> Mission -> work -> evidence -> completion gate -> durable history
 
 [Install Orca 1.0](#install-orca-10) · [Try the demo](#try-it-in-a-scratch-repository) · [Read the docs](https://henryvn27.github.io/orca-framework/)
 
-![Orca's real dashboard: a staged Git check fails and Complete stays disabled. After the same check passes, the mission can be completed. Reloading still shows Completed.](docs/assets/mission-control-demo.gif)
+From a run in a scratch Git repository (output trimmed):
 
-A Git check catches trailing whitespace. Orca keeps **Complete mission** disabled until the same check passes, then records who ran it and what happened.
+```text
+$ orca mission check AC-1 --by Demo -- git diff --cached --check
+demo.txt:1: trailing whitespace.
+orca mission: AC-1 check failed with exit 2
+
+$ orca mission complete --by Demo
+orca mission: cannot complete; evidence is still required for AC-1
+
+# Fix and stage demo.txt, then rerun the same check.
+$ orca mission check AC-1 --by Demo -- git diff --cached --check
+AC-1 satisfied by command
+
+$ orca mission complete --by Demo
+Mission completed
+```
 
 `orca mission complete` fails until every criterion has evidence and every blocker is resolved.
 

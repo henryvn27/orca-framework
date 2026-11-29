@@ -16,6 +16,8 @@ request -> Mission -> work -> evidence -> completion gate -> durable history
 
 A Git check catches trailing whitespace. Orca keeps **Complete mission** disabled until the same check passes, then records who ran it and what happened.
 
+`orca mission complete` fails until every criterion has evidence and every blocker is resolved.
+
 ## Try it in a scratch repository
 
 After [installing Orca 1.0](#install-orca-10), paste this into a POSIX shell with Git. It creates a temporary repository, not a mission in your current project.
